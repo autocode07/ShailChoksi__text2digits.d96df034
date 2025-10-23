@@ -40,6 +40,18 @@ class Token(object):
     for idx, word in enumerate(SCALES):
         numwords[word] = (10 ** (idx * 3 or 2), 0)
 
+    def has_large_scale(self) -> bool:
+        """
+        Returns True when the token has a scale >= 100.
+        """
+        if self.type == WordType.SCALES:
+            return True
+        elif self.type in [WordType.LITERAL_INT, WordType.LITERAL_FLOAT]:
+            # whether the value is a scale (e.g. 100, 1000, 1000000, etc.)
+            return Decimal(self._word) in self.SCALE_VALUES
+        else:
+            return False
+
     def __init__(self, word: str, glue: str):
         """
         Represents a word in the text with some additional knowledge about the word (e.g. information about its type).
@@ -84,23 +96,8 @@ class Token(object):
         else:
             self.type = WordType.OTHER
 
-    def __repr__(self) -> str:
-        return f'{self._word} ({self.type})'
-
     def is_ordinal(self) -> bool:
         return self.ordinal_ending is not None
-
-    def has_large_scale(self) -> bool:
-        """
-        Returns True when the token has a scale >= 100.
-        """
-        if self.type == WordType.SCALES:
-            return True
-        elif self.type in [WordType.LITERAL_INT, WordType.LITERAL_FLOAT]:
-            # whether the value is a scale (e.g. 100, 1000, 1000000, etc.)
-            return Decimal(self._word) in self.SCALE_VALUES
-        else:
-            return False
 
     def value(self) -> Decimal:
         """
@@ -137,6 +134,9 @@ class Token(object):
             return str(self.scale())
         else:
             return str(self.value())
+
+    def __repr__(self) -> str:
+        return f'{self._word} ({self.type})'
 
 
 class NoneToken(object):
