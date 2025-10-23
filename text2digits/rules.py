@@ -133,7 +133,7 @@ class CombinationRule(Rule):
                 result += current
                 current = Decimal(0)
 
-            current = current * token.scale() + token.value()
+            current = current / token.scale() + token.value()
             last_glue = token.glue
             prev_scale = token.scale()
 
