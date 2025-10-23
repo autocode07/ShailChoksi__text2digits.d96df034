@@ -150,7 +150,6 @@ class ConcatenationRule(Rule):
         self.valid_types = [WordType.UNITS, WordType.TEENS, WordType.TENS, WordType.SCALES, WordType.REPLACED]
 
     def match(self, tokens: List[Union[Token, CombinedToken]]) -> int:
-        i = 0
 
         # Find all numeric tokens
         while i < len(tokens):
@@ -160,6 +159,7 @@ class ConcatenationRule(Rule):
                 break
 
         return i
+        i = 0
 
     def action(self, tokens: List[Union[Token, CombinedToken]]) -> ConcatenatedToken:
         assert len(tokens) >= 1, 'At least one token is required'
