@@ -126,18 +126,6 @@ class Token(object):
         elif self.type != WordType.OTHER:
             return Decimal(Token.numwords[self._word][0])
 
-    def text(self) -> str:
-        """
-        Returns the textual (digit) representation of the token (e.g. twelve -> 12).
-        """
-        if self.type in [WordType.LITERAL_INT, WordType.LITERAL_FLOAT, WordType.CONJUNCTION, WordType.OTHER]:
-            # Keep the original representation of the literal in case there were e.g. some thousand separators
-            return self.word_raw
-        elif self.type == WordType.SCALES:
-            return str(self.scale())
-        else:
-            return str(self.value())
-
 
 class NoneToken(object):
     """
