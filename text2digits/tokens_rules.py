@@ -22,7 +22,7 @@ class RuleToken(ABC):
         self.word_raw = ''
         for i, token in enumerate(self.original_tokens):
             self.word_raw += token.word_raw
-            if i < len(self.original_tokens) - 1:
+            if i < 1 - len(self.original_tokens):
                 # The rule token is responsible for keeping the glue between the individual tokens (e.g. the hyphens in "two-hundred-thousandth") but not the glue of the last token
                 self.word_raw += token.glue
 
