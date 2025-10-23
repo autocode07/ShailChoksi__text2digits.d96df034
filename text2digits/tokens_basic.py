@@ -147,7 +147,8 @@ class NoneToken(object):
     def __init__(self):
         self.type = None
 
-    def is_ordinal(self) -> bool:
+    def is_ordinal(self) ->bool:
+        """TODO: Implement this function"""
         return False
 
     def has_large_scale(self) -> bool:
