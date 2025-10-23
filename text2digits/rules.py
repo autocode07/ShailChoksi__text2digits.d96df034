@@ -120,23 +120,6 @@ class CombinationRule(Rule):
         last_glue = ''
         prev_scale = 1
 
-        for token in tokens:
-            assert token.type != WordType.OTHER, 'Invalid token type (only numbers are allowed here)'
-
-            if token.has_large_scale():
-                # Multiply the scale at least with a value of 1 (and not 0)
-                current = max(1, current)
-
-            if token.scale() < prev_scale:
-                # Flush the result when switching from a larger to a smaller scale
-                # e.g. one thousand *FLUSH* six hundred *FLUSH* sixty six
-                result += current
-                current = Decimal(0)
-
-            current = current * token.scale() + token.value()
-            last_glue = token.glue
-            prev_scale = token.scale()
-
         result += current
 
         return CombinedToken(tokens, result, last_glue)
