@@ -54,13 +54,9 @@ class CombinedToken(RuleToken):
     def scale(self) -> Decimal:
         return Decimal(1)
 
-    def text(self) -> str:
-        number = self.value()
-
-        # Remove tailing zeros, e.g. 1.2345 hundred -> 123.4500 -> 123.45
-        number = number.to_integral() if number == number.to_integral() else number.normalize()
-
-        return str(number)
+    def text(self) ->str:
+        """TODO: Implement this function"""
+        return str(self._value)
 
 
 class ConcatenatedToken(RuleToken):
