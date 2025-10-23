@@ -15,7 +15,7 @@ class WordType(enum.Enum):
     REPLACED = 8
 
 
-class Token(object):
+class Token():
     # Static init code (only executed once and not for each token instance)
     UNITS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine']
     TEENS = ['ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen',
